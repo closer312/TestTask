@@ -1,0 +1,58 @@
+<Page x:Class="TestTask.Views.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Настройки"
+      Background="#F0F0F0">
+
+    <Grid Margin="24" MaxWidth="480" HorizontalAlignment="Left">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Настройки"
+                   FontSize="18" FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#CCCCCC"
+                BorderThickness="1"
+                Padding="20"
+                Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="Дата и время прошлой сессии"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+                <TextBlock Text="{Binding LastSessionDate}"
+                           FontSize="14"
+                           Foreground="#333"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#CCCCCC"
+                BorderThickness="1"
+                Padding="20">
+            <StackPanel>
+                <TextBlock Text="Хранилище данных"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,12"/>
+                <RadioButton Content="SQLite"
+                             IsChecked="{Binding IsSqlite, Mode=TwoWay}"
+                             GroupName="StorageGroup"
+                             Margin="0,0,0,8"/>
+                <RadioButton Content="JSON"
+                             IsChecked="{Binding IsJson, Mode=TwoWay}"
+                             GroupName="StorageGroup"
+                             Margin="0,0,0,12"/>
+                <TextBlock Text="{Binding StorageStatus}"
+                           FontSize="13"
+                           Foreground="#555"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
